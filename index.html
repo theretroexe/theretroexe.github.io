@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazmus Sakib Mahmood (Retr0), mechanical + embedded robotics</title>
+<meta name="description" content="Nazmus Sakib Mahmood, also known as Retr0. Mechanical + embedded robotics engineer: underwater robots, the Evil Claw grabber, and builds.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nazmus Sakib Mahmood (Retr0)">
+<meta property="og:description" content="Mechanical + embedded robotics engineer. Underwater robots, the Evil Claw grabber, and builds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='900' font-size='17' text-anchor='middle' fill='%23fff'%3ER0%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<canvas id="waves" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<section class="cover">
+  <div>
+    <h1 class="big" aria-label="Nazmus Sakib Mahmood, Retr0"><span data-decode aria-hidden="true">Nazmus Sakib Mahmood</span><span class="r" aria-hidden="true">Retr<span class="z">0</span></span></h1>
+    <p class="intro"><b>Mostly mechanical.</b> Whatever else the robot needs. I design and build robots that work underwater: waterproofed mechanisms, the electronics behind them, and the software that drives them.</p>
+    <p class="grey" style="margin-top:.8rem">Mechanical + embedded robotics engineer. CSE, BRAC University, Dhaka.</p>
+    <div class="actions">
+      <a class="btn solid mag" href="mailto:n.sakibmahmood@gmail.com">Email me</a>
+      <button class="btn mag" type="button" data-copy="n.sakibmahmood@gmail.com">Copy email</button>
+      <a class="btn mag" href="Nazmus-Sakib-Mahmood-Retr0-portfolio.pdf" download>Download PDF</a>
+    </div>
+  </div>
+  <figure><img src="media/evilclaw-poster.webp" alt="The Evil Claw poster: the claw under the AUV with the Evil Claw logo above it" width="1080" height="1920" fetchpriority="high"></figure>
+</section>
+
+<div class="ticker" role="img" aria-label="Skills: Mechanical design, Waterproof mechanisms, Underwater robots, Fusion 360, 3D printing, Embedded systems, Stepper and motor control, IMU and INS integration, CAN bus, ROS 2, Python">
+  <div aria-hidden="true">
+    <span class="big">Mechanical design</span><span class="big">Waterproof mechanisms</span><span class="big">Underwater robots</span><span class="big">Fusion 360</span><span class="big">3D printing</span><span class="big">Embedded systems</span><span class="big">Stepper and motor control</span><span class="big">IMU and INS integration</span><span class="big">CAN bus</span><span class="big">ROS 2</span><span class="big">Python</span>
+    <span class="big">Mechanical design</span><span class="big">Waterproof mechanisms</span><span class="big">Underwater robots</span><span class="big">Fusion 360</span><span class="big">3D printing</span><span class="big">Embedded systems</span><span class="big">Stepper and motor control</span><span class="big">IMU and INS integration</span><span class="big">CAN bus</span><span class="big">ROS 2</span><span class="big">Python</span>
+  </div>
+</div>
+
+<section class="spread" id="claw" aria-labelledby="claw-h">
+  <h2 class="big" id="claw-h" data-decode>Evil Claw</h2>
+  <div class="duo">
+    <figure class="reel" tabindex="0">
+      <video src="media/claw-underwater.mp4" data-poster="media/claw-underwater.jpg" muted loop playsinline preload="none" aria-label="Evil Claw lowering onto a bottle underwater, closing on it and lifting it" width="1280" height="720"></video>
+      <figcaption>First underwater grab test. Point at it for colour.</figcaption>
+    </figure>
+    <div class="claw-copy">
+      <p class="lede">One stepper, one driver. It knows where its jaws are, and whether it's holding anything.</p>
+      <p>The grabber for the BRACU Duburi AUV at RoboSub 2026, and the first grabber the team put to use. It sits tucked in the AUV's belly, drops down to grab, and comes back up.</p>
+      <p>I did all of it: the mechanism, the circuit, and the control stack in hardware and software. It ran without a single error in pool testing and competition rehearsals.</p>
+      <ul class="facts">
+        <li><span>Motor</span><span>NEMA17 stepper, waterproofed</span></li>
+        <li><span>Driver</span><span>TMC2209 with stall detection</span></li>
+        <li><span>Controller</span><span>Arduino Nano</span></li>
+        <li><span>Commanded by</span><span>Jetson over UART</span></li>
+        <li><span>Made of</span><span>3D-printed parts, designed and built in-house</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="why">
+    <div><h3 class="big">Why a stepper</h3><p>It knows its own position, so it's easy to track how far and which way it has turned. The one TMC2209 handles that, so no extra sensors. A DC motor can't, and a stepper is far easier to waterproof.</p></div>
+    <div><h3 class="big">Why it matters</h3><p>The grabber tasks in RoboSub and SAUVC carry a large share of the task points. Before Evil Claw, the team had no grabber it actually used.</p></div>
+    <div><h3 class="big">All in one</h3><p>An all-in-one stack, designed to be multipurpose. Completely 3D printed, designed and built in-house.</p></div>
+  </div>
+
+  <div class="log">
+    <h3 class="big">Test log</h3>
+    <ol class="strip" tabindex="0" aria-label="Test log clips">
+      <li><figure class="reel"><video src="media/claw-lift.mp4" data-poster="media/claw-lift.jpg" muted loop playsinline preload="none" aria-label="The claw lifting a box while held by hand" width="540" height="960"></video><figcaption class="tag">First lift test, by hand</figcaption></figure></li>
+      <li><figure class="reel"><video src="media/claw-cad.mp4" data-poster="media/claw-cad.jpg" muted loop playsinline preload="none" aria-label="A midway version of the claw opening and closing in front of its CAD model" width="540" height="960"></video><figcaption class="tag">Midway through development</figcaption></figure></li>
+      <li><figure class="reel"><video src="media/claw-belly.mp4" data-poster="media/claw-belly.jpg" muted loop playsinline preload="none" aria-label="The prototype extending down from under the AUV's belly" width="720" height="1280"></video><figcaption class="tag">Extending from the belly</figcaption></figure></li>
+      <li><figure class="reel"><video src="media/claw-retract.mp4" data-poster="media/claw-retract.jpg" muted loop playsinline preload="none" aria-label="The prototype retracting back under the AUV" width="540" height="960"></video><figcaption class="tag">Retracting back in</figcaption></figure></li>
+      <li><figure class="reel"><video src="media/claw-qr.mp4" data-poster="media/claw-qr.jpg" muted loop playsinline preload="none" aria-label="The grabber sliding onto its quick-release mount on the vehicle" width="540" height="960"></video><figcaption class="tag">Quick-release mount</figcaption></figure></li>
+      <li><figure class="reel"><video src="media/claw-ready.mp4" data-poster="media/claw-ready.jpg" muted loop playsinline preload="none" aria-label="The claw held in hand, opening and closing its jaws" width="540" height="960"></video><figcaption class="tag">Almost ready</figcaption></figure></li>
+    </ol>
+  </div>
+
+  <div class="marks">
+    <div class="mark"><div class="big num">Mk1</div><figure class="reel"><video src="media/claw-mk1.mp4" data-poster="media/claw-mk1.jpg" muted loop playsinline preload="none" aria-label="The orange Mk1 prototype opening and closing on a desk" width="720" height="660"></video></figure><h3>The orange one</h3><p class="grey">The first prototype.</p></div>
+    <div class="mark"><div class="big num">Mk3</div><figure class="reel"><img src="media/mk3-current.webp" alt="Render of the current Mk3 Evil Claw, angled, with its jaws open" loading="lazy" width="1200" height="1200"></figure><h3>The current one</h3><p class="grey">Modular and detachable, with jaws that swap for different jobs.</p></div>
+    <div class="mark next"><div class="big num">3+4</div><figure class="reel"><video src="media/claw-autonomous.mp4" data-poster="media/claw-autonomous.jpg" muted loop playsinline preload="none" aria-label="The vehicle camera view: it finds a blue target, lines up, and the jaws close on it" width="720" height="788"></video></figure><h3>Next: 3 and 4 jaws</h3><p class="grey">In development. Above, the current claw lining up and grabbing on its own; object detection by Duburi's AI and machine vision sub-team.</p></div>
+  </div>
+
+  <div class="renders">
+    <figure class="reel"><img src="media/mk3-front.webp" alt="Render of the Mk3 Evil Claw from the front" loading="lazy" width="1400" height="1400"></figure>
+    <figure class="reel"><img src="media/mk3-side.webp" alt="Render of the Mk3 Evil Claw from the front, on its mount bar" loading="lazy" width="1400" height="1400"></figure>
+    <figure class="reel"><img src="media/mk3-mount.webp" alt="Render of the Mk3 Evil Claw on its mount" loading="lazy" width="1400" height="1400"></figure>
+  </div>
+</section>
+
+<section class="spread" id="builds" aria-labelledby="builds-h">
+  <h2 class="big" id="builds-h" data-decode>Builds</h2>
+  <ul class="builds">
+    <li>
+      <h3 class="big">Tach-o-meter</h3>
+      <div>
+        <p>Live telemetry for my 2013 Toyota Premio. An ESP32 reads the CAN bus over OBD2 and serves gauges to a browser: dials, drive-mode inference and the CVT ratio. Plus a small OLED and warning LEDs.</p>
+        <dl class="parts">
+          <dt>Brain</dt><dd>ESP32 DevKit, WiFi hotspot and WebSocket server</dd>
+          <dt>CAN</dt><dd>MCP2515 + TJA1050, in place of an ELM327</dd>
+          <dt>Power</dt><dd>LM2596 buck, BSS138 level shifter, OBD2 pigtail</dd>
+          <dt>Display</dt><dd>SSD1306 OLED: RPM, speed, temp, CEL</dd>
+          <dt>LEDs</dt><dd>Check engine, overheat, cold engine, all OK, high-RPM blink</dd>
+          <dt>Case</dt><dd>ABS, about 100 x 60 x 25 mm</dd>
+        </dl>
+        <span class="status">Software done. Hardware assembly next.</span>
+      </div>
+    </li>
+    <li>
+      <h3 class="big">Retr0 Deck</h3>
+      <div>
+        <p>A stream deck on a Raspberry Pi Zero 2W, with a touch screen, three small displays and four rotary encoders.</p>
+        <dl class="parts">
+          <dt>Board</dt><dd>Raspberry Pi Zero 2W</dd>
+          <dt>Main</dt><dd>ILI9488 3.5" TFT with XPT2046 touch</dd>
+          <dt>Small</dt><dd>3x ST7789V 2.0" TFT</dd>
+          <dt>Input</dt><dd>4x KY-040 rotary encoders</dd>
+          <dt>Case</dt><dd>3D printed, about 115 x 130 x 30 mm</dd>
+        </dl>
+        <span class="status">All parts bought. Assembly next.</span>
+      </div>
+    </li>
+    <li>
+      <h3 class="big">Autonav R1</h3>
+      <div>
+        <p>An autonomous vehicle test platform for trying out software, built for WRO and the Autonomous Navigation Challenge. The frame has no screws: every part is designed to be 3D printed and snap together.</p>
+        <p class="links"><a href="https://github.com/theretroexe/autonav-robot">Repo on GitHub</a><a href="https://theretroexe.github.io/autonav-robot/">Project site</a></p>
+        <div class="prints" tabindex="0" role="group" aria-label="Autonav R1 frame photos">
+          <figure class="reel"><img src="media/autonav-frame.webp" alt="The printed Autonav R1 frame on a desk, seen from the front corner, with no components fitted" loading="lazy" width="853" height="1280"></figure>
+          <figure class="reel"><img src="media/autonav-side.webp" alt="The Autonav R1 frame from the side, showing its stacked printed decks and wheels" loading="lazy" width="853" height="1280"></figure>
+          <figure class="reel"><img src="media/autonav-gears.webp" alt="Close-up of printed gear parts for Autonav R1" loading="lazy" width="720" height="1280"></figure>
+        </div>
+        <span class="status">In progress. Frame printed.</span>
+      </div>
+    </li>
+    <li>
+      <h3 class="big">Printers</h3>
+      <div>
+        <p>A Bambu Lab P2S, and an Ender 3 I rebuilt with new and custom parts and custom firmware. I also run Retro Studio, a small print shop.</p>
+        <div class="prints" tabindex="0" role="group" aria-label="Ender 3 clips">
+          <figure class="reel"><video src="media/ender-print.mp4" data-poster="media/ender-print.jpg" muted loop playsinline preload="none" aria-label="The custom Ender 3 printhead laying down an orange part" width="540" height="960"></video></figure>
+          <figure class="reel"><video src="media/ender-part.mp4" data-poster="media/ender-part.jpg" muted loop playsinline preload="none" aria-label="Close-up of the Ender 3 printing an orange part" width="540" height="960"></video></figure>
+          <figure class="reel"><video src="media/ender-glow.mp4" data-poster="media/ender-glow.jpg" muted loop playsinline preload="none" aria-label="The Ender 3 printhead glowing red in a dark room" width="540" height="952"></video></figure>
+        </div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="spread" id="duburi" aria-labelledby="duburi-h">
+  <h2 class="big" id="duburi-h" data-decode>Duburi</h2>
+  <figure class="full reel"><img src="media/duburi-godrays.webp" alt="Render of Duburi 4.5 underwater, lit by shafts of light from above" loading="lazy" width="1920" height="1080"></figure>
+  <div class="duo" style="margin-top:3rem">
+    <div>
+      <p style="font-size:1.25rem">BRACU Duburi is the RoboSub AUV team I've been on since January 2025.</p>
+      <div class="roles">
+        <div><h3>Technical Team Manager, now</h3><p class="grey">All four technical sub-teams: controls, electrical, mechanical, and AI and machine vision. Working on torpedo and dropper systems, and calibrating and integrating a VectorNav VN-200 INS.</p></div>
+        <div><h3>Mechanical sub-team lead, RoboSub 2026</h3><p class="grey">Designed the Evil Claw. Made the internal housing of DuboMini, the team's second AUV.</p></div>
+      </div>
+    </div>
+    <figure class="reel"><img src="media/dubomini-iso.webp" alt="Render of DuboMini with a clear lid over its internal housing" loading="lazy" width="1400" height="1400"><figcaption>DuboMini. I made its internal housing, and every render on this page.</figcaption></figure>
+  </div>
+  <div class="results">
+    <div><div class="big">8th</div><p>RoboSub 2026, overall</p></div>
+    <div><div class="big">8th</div><p>RoboSub 2025, overall, plus the Entrepreneurship Special Award and 3rd place website</p></div>
+    <div><div class="big">Next</div><p>SAUVC, qualification in progress</p></div>
+  </div>
+  <div class="pair">
+    <figure class="reel"><img src="media/team-2025.webp" alt="The BRACU Duburi team in 2025, in matching navy shirts" loading="lazy" width="1600" height="962"><figcaption>2025</figcaption></figure>
+    <figure class="reel"><img src="media/team-2026.webp" alt="The BRACU Duburi team in 2026, gathered around the vehicle" loading="lazy" width="1600" height="1130"><figcaption>2026</figcaption></figure>
+  </div>
+</section>
+
+<section class="spread" id="before" aria-labelledby="work-h">
+  <h2 class="big" id="work-h" data-decode>Before</h2>
+  <div class="jobs">
+    <div><p class="when">Aug to Oct 2025</p><h3>Dubotech Digital Ltd, R&amp;D intern</h3><p class="grey">Designed the ROV that Bangladesh Maritime University bought. Did mechanical design on a classified AUV system: the nosecone and the internal housing. Brought a naval defense project in through my own network, and designed its first control system, GUI and circuit.</p></div>
+    <div><p class="when">Feb to Sep 2024</p><h3>Bored Tunnelers, 3D design and animation</h3><p class="grey">The team's only 3D animator. I redesigned many broken models so they could be animated, including parts like the cutterhead. The team won Best Rookie Team at The Boring Company's Not-a-Boring Competition. I left to join Duburi.</p></div>
+    <div><p class="when">BRAC University</p><h3>ROBU</h3><p class="grey">Secretary, Event Management, Robotics Club of BRAC University.</p></div>
+  </div>
+  <div class="skills">
+    <div><h3 class="big">Mechanical</h3><ul><li>Fusion 360</li><li>Waterproof and underwater mechanisms</li><li>3D printing in PLA, PETG and ASA</li><li>Printer tuning and firmware</li></ul></div>
+    <div><h3 class="big">Embedded</h3><ul><li>Arduino, ESP32, Raspberry Pi</li><li>NVIDIA Jetson</li><li>Stepper and motor control</li><li>IMU and INS integration</li><li>CAN bus</li></ul></div>
+    <div><h3 class="big">Software</h3><ul><li>Python</li><li>Java</li><li>ROS 2</li></ul></div>
+  </div>
+  <p class="grey" style="margin-top:3rem">Off the clock: Kerbal Space Program. Rockets, space stations and bases on other worlds, on fictional and realistic missions.</p>
+</section>
+
+<section class="spread contact" id="contact" aria-labelledby="c-h">
+  <h2 class="big" id="c-h">Write to me</h2>
+  <div class="actions">
+    <a class="btn solid mag" href="mailto:n.sakibmahmood@gmail.com">n.sakibmahmood@gmail.com</a>
+    <button class="btn mag" type="button" data-copy="n.sakibmahmood@gmail.com">Copy email</button>
+      <a class="btn mag" href="Nazmus-Sakib-Mahmood-Retr0-portfolio.pdf" download>Download PDF</a>
+  </div>
+  <ul>
+    <li><a href="https://github.com/theretroexe">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/nazmus-sakib-mahmood-177589324/">LinkedIn</a></li>
+    <li><a href="https://www.instagram.com/theretro.exe/">Instagram</a></li>
+  </ul>
+</section>
+</main>
+<footer><span>Retr0 / theretro.exe</span><button type="button" id="open-term" aria-controls="term" aria-expanded="false">Open terminal (`)</button></footer>
+
+<div class="term" id="term" role="dialog" aria-label="Terminal" hidden>
+  <header><span>retr0@duburi</span><button type="button" id="close-term" aria-label="Close terminal">close</button></header>
+  <div class="out" aria-live="polite"></div>
+  <form><label for="cmd">&gt;</label><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
+</div>
+</body>
+</html>
