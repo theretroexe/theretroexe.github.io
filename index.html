@@ -175,16 +175,16 @@
   <div class="duo" style="margin-top:4rem">
     <div class="vehicle">
       <h3 class="big">VN-200</h3>
-      <p class="grey">A VectorNav VN-200 for the current vehicle. I set it up, tested it on the bench and wrote the ROS 2 node that gives the AUV its heading.</p>
+      <p class="grey">Heading for the AUV from a VectorNav VN-200's gyro alone. Underwater, thruster and battery currents throw off the magnetometer, there's no GPS, and the unit's own heading leans on the magnetometer. I set it up, measured it, and wrote the ROS 2 node that runs it on the Jetson, plus a live telemetry window, a technical report and a guide for the team.</p>
+      <p class="grey" style="margin-top:1rem">On the bench, sensor still: refreshing the gyro bias right before launch cut 15-minute drift from 4.9° to 1.2° RMS over 34 runs, and the result repeated a week apart. Not yet tested in the vehicle.</p>
       <span class="status">Bench work done. In-AUV tests next.</span>
     </div>
-    <ul class="facts">
-      <li><span>Setup</span><span>Configured and characterised on the bench, with overnight logs</span></li>
-      <li><span>Mount</span><span>Rigid 3D-printed test mount</span></li>
-      <li><span>Software</span><span>ROS 2 heading node for the Jetson: warm-up check, gyro bias capture, heading zeroed at launch</span></li>
-      <li><span>Tools</span><span>Live telemetry window</span></li>
-      <li><span>Docs</span><span>Technical report and a plain-language guide for the team</span></li>
-    </ul>
+    <figure class="reel"><img src="media/vn200-runs.webp" alt="Plot of heading drift over 15 minutes for 34 bench runs. Most runs stay within about 1 degree; the worst ends near 3 degrees." loading="lazy" width="1200" height="550"><figcaption>34 still bench runs, 15 minutes each, after warm-up and a bias refresh. Shaded band: the predicted spread.</figcaption></figure>
+  </div>
+  <div class="why" style="margin-top:3rem">
+    <div><h3 class="big">Load</h3><p>Weight on the sensor's case shifted the gyro bias. So: mounting rules and a rigid 3D-printed mount.</p></div>
+    <div><h3 class="big">Warm-up</h3><p>A sensor that's still warming up drifts. So the node waits for the temperature to settle before it trusts the bias.</p></div>
+    <div><h3 class="big">Stale bias</h3><p>A bias measured long before launch goes stale. So it's refreshed right before the AUV goes.</p></div>
   </div>
   <div class="results">
     <div><div class="big">8th</div><p>RoboSub 2026, overall</p></div>
